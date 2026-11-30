@@ -1,4 +1,4 @@
 {
-  # invalid name
-  '''foo''': 0
+  // invalid name
+  '''foo: 0
 }

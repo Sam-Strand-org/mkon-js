@@ -1,5 +1,5 @@
 {
-  # invalid string containing a newline
+  // invalid string containing a newline
   foo : "
   "
 }

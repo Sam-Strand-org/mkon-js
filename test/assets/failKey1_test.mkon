@@ -1,4 +1,4 @@
 {
-  # invalid name
-  wrong name: 0
+  // invalid name
+  wrong[name: 0
 }

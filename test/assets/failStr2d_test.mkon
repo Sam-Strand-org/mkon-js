@@ -1,5 +1,5 @@
 [
   foo
-  # invalid quoteless string
+  // invalid quoteless string
   }x
 ]

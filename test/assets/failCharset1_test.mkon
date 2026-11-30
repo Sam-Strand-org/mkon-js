@@ -1,4 +1,4 @@
 {
-  # invalid \u char
+  // invalid \u char
   char: "\uxxxx"
 }

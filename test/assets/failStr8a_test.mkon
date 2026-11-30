@@ -1,4 +1,4 @@
 {
-  # invalid ml-string
+  // invalid ml-string
   foo : ""'text'''
 }
