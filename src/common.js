@@ -113,6 +113,9 @@ export function tryParseNumber(text, stopAtNext = false) {
  *   a: x,  // comment      -> a = "x"
  * A quoteless key is text without {}[],: and line breaks; a quoted key is "…", '…' or '''…'''.
  * Used by the parser and by stringify (to decide when an object value needs quotes).
+ *
+ * Нормативный контракт: spec/comma.md (§3). Парсер и stringify ОБЯЗАНЫ использовать
+ * этот же предикат: иначе кавычки и разбор разойдутся.
  */
 export function isPairSeparator(text, i) {
     var j = i + 1, n = text.length, c

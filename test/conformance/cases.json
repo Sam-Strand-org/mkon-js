@@ -1597,5 +1597,144 @@
         "x"
       ]
     }
+  },
+  {
+    "name": "comma contract: array always separates",
+    "mkon": "[P пара, кг/см2]",
+    "value": [
+      "P пара",
+      "кг/см2"
+    ],
+    "text": "[\n  P пара\n  кг/см2\n]\n"
+  },
+  {
+    "name": "comma contract: parentheses are not brackets in an array",
+    "mkon": "[f(a, b)]",
+    "value": [
+      "f(a",
+      "b)"
+    ],
+    "text": "[\n  f(a\n  b)\n]\n"
+  },
+  {
+    "name": "comma contract: parentheses stay text in an object value",
+    "mkon": "{a: (1, 2), b: 3}",
+    "value": {
+      "a": "(1, 2)",
+      "b": 3
+    },
+    "text": "{\n  a: (1, 2)\n  b: 3\n}\n"
+  },
+  {
+    "name": "comma contract: comma before a pair key",
+    "mkon": "{a: 10:30, 12:00}",
+    "value": {
+      "12": "00",
+      "a": "10:30"
+    },
+    "text": "{\n  12: 00\n  a: 10:30\n}\n"
+  },
+  {
+    "name": "comma contract: trailing comma is a separator",
+    "mkon": "{a: x,}",
+    "value": {
+      "a": "x"
+    },
+    "text": "{\n  a: x\n}\n"
+  },
+  {
+    "name": "comma contract: comma before a comment is a separator",
+    "mkon": "{a: x, // c\n b: 2}",
+    "value": {
+      "a": "x",
+      "b": 2
+    },
+    "text": "{\n  a: x\n  b: 2\n}\n"
+  },
+  {
+    "name": "comma contract: quoted key after a comma",
+    "mkon": "{a: x, '''\nk\n''': 2}",
+    "value": {
+      "a": "x",
+      "k": 2
+    },
+    "text": "{\n  a: x\n  k: 2\n}\n"
+  },
+  {
+    "name": "comma contract: last comma sticks to the text",
+    "mkon": "{a: 1, b: 2, c}",
+    "value": {
+      "a": 1,
+      "b": "2, c"
+    },
+    "text": "{\n  a: 1\n  b: 2, c\n}\n"
+  },
+  {
+    "name": "comma contract: bare root comma is text",
+    "mkon": "Hello, }",
+    "value": "Hello, }",
+    "text": "\"Hello, }\"\n"
+  },
+  {
+    "name": "comma contract: key with a comma needs quotes",
+    "mkon": "{\"a,b\": 1}",
+    "value": {
+      "a,b": 1
+    },
+    "text": "{\n  \"a,b\": 1\n}\n"
+  },
+  {
+    "name": "comma contract: unquoted key with a comma is an error",
+    "mkon": "{a,b: 1}",
+    "error": true,
+    "message": "Found ',' where a key name was expected (check your syntax or use quotes if the key name includes {}[],: or a line break)"
+  },
+  {
+    "name": "comma contract: key colon must be on the same line",
+    "mkon": "{a: x, k\n: 2}",
+    "error": true,
+    "message": "Found ':' but no key name (for an empty key name use quotes)"
+  },
+  {
+    "name": "comma contract: stringify quotes only pair-like tails",
+    "input": {
+      "a": "x, y",
+      "b": "10:30, 12:00",
+      "c": "(1, 2)",
+      "d": "x,",
+      "e": "копия, C:\\data",
+      "l": [
+        "m, n",
+        "k{o,p}",
+        "(a, b)"
+      ]
+    },
+    "text": "{\n  a: x, y\n  b: \"10:30, 12:00\"\n  c: (1, 2)\n  d: \"x,\"\n  e: '''копия, C:\\data'''\n  l:\n  [\n    \"m, n\"\n    k{o,p}\n    \"(a, b)\"\n  ]\n}\n",
+    "value": {
+      "a": "x, y",
+      "b": "10:30, 12:00",
+      "c": "(1, 2)",
+      "d": "x,",
+      "e": "копия, C:\\data",
+      "l": [
+        "m, n",
+        "k{o,p}",
+        "(a, b)"
+      ]
+    }
+  },
+  {
+    "name": "comma contract: code-to-name map keeps commas unquoted",
+    "mkon": "{\n    BV: Устройство гарантированного питания\n    BW: Распредустройство постоянного тока\n    BX: Электроснабжение устройств управления, защиты\n    BY: Устройство управления, регулирования, защиты\n    CA: Защитная блокировка\n    CB: Функционально-групповое управление\n    CC: Подготовка дискретного сигнала\n}",
+    "value": {
+      "BV": "Устройство гарантированного питания",
+      "BW": "Распредустройство постоянного тока",
+      "BX": "Электроснабжение устройств управления, защиты",
+      "BY": "Устройство управления, регулирования, защиты",
+      "CA": "Защитная блокировка",
+      "CB": "Функционально-групповое управление",
+      "CC": "Подготовка дискретного сигнала"
+    },
+    "text": "{\n  BV: Устройство гарантированного питания\n  BW: Распредустройство постоянного тока\n  BX: Электроснабжение устройств управления, защиты\n  BY: Устройство управления, регулирования, защиты\n  CA: Защитная блокировка\n  CB: Функционально-групповое управление\n  CC: Подготовка дискретного сигнала\n}\n"
   }
 ]
