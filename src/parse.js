@@ -163,6 +163,15 @@ export default function parse(source, opt) {
             jump(text.length)
             error("Bad multiline string")
         }
+        // Цепочка из четырёх и более кавычек делится симметрично с открывающей:
+        // разделитель забирает ПОСЛЕДНИЕ три кавычки, а лишние принадлежат
+        // содержимому (''''hello'''' читается как "'hello'"). Правило работает
+        // только для формы в одну строку (перед цепочкой есть текст): одиночные
+        // кавычки на пустой строке остаются ошибкой и не ломают отступ закрытия.
+        var lineStart = text.lastIndexOf('\n', end - 1) + 1
+        if (text.slice(lineStart, end).trim() !== '') {
+            while (text.charAt(end + 3) === "'") end++
+        }
         jump(end + 3)
 
         var raw = text.slice(start, end).replace(/\r/g, '')
