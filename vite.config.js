@@ -1,12 +1,27 @@
-import configVue from 'vite-preset/vue'
-import mkon from 'mkon/vite-plugin-mkon'
+import { defineConfig } from 'vite'
+import dts from 'vite-plugin-dts'
+import vue from '@vitejs/plugin-vue'
+import mkon from './src/vite-plugin-mkon.js'
 
-export default configVue({
-    entry: {
-        index: 'src/index.js',
-        'vite-plugin-mkon': 'src/vite-plugin-mkon.js'
-    },
+export default defineConfig({
     plugins: [
-        mkon(),
+        vue(),
+        dts(),
+        mkon()
     ],
+    build: {
+        lib: {
+            entry: {
+                index: 'src/index.js',
+                'vite-plugin-mkon': 'src/vite-plugin-mkon.js'
+            },
+            formats: ['es']
+        },
+        rollupOptions: {
+            external: [/^node:/],
+            output: {
+                exports: 'named'
+            }
+        }
+    }
 })
